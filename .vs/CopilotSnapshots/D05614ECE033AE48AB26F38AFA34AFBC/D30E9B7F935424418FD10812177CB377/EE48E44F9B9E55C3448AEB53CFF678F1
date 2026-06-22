@@ -1,0 +1,55 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace FastSocietiesManagement.UI
+{
+    public partial class LoginForm : Form
+    {
+        public LoginForm()
+        {
+            InitializeComponent();
+        }
+
+        private void btnLogin_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Replace 'txtEmail' and 'txtPassword' with your actual TextBox names
+                string email = txtEmail.Text;
+                string password = txtPassword.Text;
+
+                FastSocietiesManagement.Services.AuthService authService = new FastSocietiesManagement.Services.AuthService();
+                var loggedInUser = authService.AuthenticateUser(email, password);
+
+                if (loggedInUser != null)
+                {
+                    MessageBox.Show($"Login successful! Role: {loggedInUser.Role}", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    // Optionally close LoginForm and open the main Dashboard based on their role here:
+                    // this.Hide();
+                    // Dashboard dashboard = new Dashboard(loggedInUser);
+                    // dashboard.Show();
+                }
+                else
+                {
+                    MessageBox.Show("Login failed. Invalid email or password.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Login Error:\n{ex.Message}", "Error Details", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void lnkRegister_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+
+        }
+    }
+}

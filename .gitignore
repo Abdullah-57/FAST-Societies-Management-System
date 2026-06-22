@@ -1,0 +1,14 @@
+# Build folders
+bin/
+obj/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Local Database files
+*.mdf
+*.ldf

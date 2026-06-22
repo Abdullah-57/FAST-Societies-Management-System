@@ -1,0 +1,37 @@
+﻿using System;
+using Microsoft.Data.SqlClient;
+using FastSocietiesManagement.Models;
+
+namespace FastSocietiesManagement.DataAccess
+{
+    public class UserRepository
+    {
+        public bool InsertUser(User user)
+        {
+            using (SqlConnection conn = DatabaseConfig.GetConnection())
+            {
+                string query = @"INSERT INTO Users (FullName, Email, PasswordHash, Role) 
+                                 VALUES (@FullName, @Email, @PasswordHash, 'Student')";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@FullName", user.FullName);
+                    cmd.Parameters.AddWithValue("@Email", user.Email);
+                    cmd.Parameters.AddWithValue("@PasswordHash", user.PasswordHash);
+
+                    try
+                    {
+                        conn.Open();
+                        int rowsAffected = cmd.ExecuteNonQuery();
+                        return rowsAffected > 0;
+                    }
+                    catch (SqlException)
+                    {
+                        // Handle or log exception
+                        throw;
+                    }
+                }
+            }
+        }
+    }
+}

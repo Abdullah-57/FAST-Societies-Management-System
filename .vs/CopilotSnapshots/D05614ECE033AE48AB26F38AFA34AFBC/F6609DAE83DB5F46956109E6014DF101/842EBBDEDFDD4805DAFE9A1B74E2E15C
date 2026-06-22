@@ -1,0 +1,73 @@
+﻿using System;
+using Microsoft.Data.SqlClient;
+using FastSocietiesManagement.Models;
+
+namespace FastSocietiesManagement.DataAccess
+{
+    public class UserRepository
+    {
+        public bool InsertUser(User user)
+        {
+            using (SqlConnection conn = DatabaseConfig.GetConnection())
+            {
+                string query = @"INSERT INTO Users (FullName, Email, PasswordHash, Role) 
+                                 VALUES (@FullName, @Email, @PasswordHash, 'Student')";
+
+                using (SqlCommand cmd = new SqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@FullName", user.FullName);
+                    cmd.Parameters.AddWithValue("@Email", user.Email);
+                    cmd.Parameters.AddWithValue("@PasswordHash", user.PasswordHash);
+
+                    try
+                    {
+                        conn.Open();
+                        int rowsAffected = cmd.ExecuteNonQuery();
+                        return rowsAffected > 0;
+                    }
+                    catch (SqlException)
+                    {
+                        // Handle or log exception
+                        throw;
+                    }
+                }
+            }
+        }
+            public User? GetUserByEmail(string email)
+            {
+                using (SqlConnection conn = DatabaseConfig.GetConnection())
+                {
+                    string query = "SELECT UserID, FullName, Email, PasswordHash, Role FROM Users WHERE Email = @Email";
+
+                    using (SqlCommand cmd = new SqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@Email", email);
+
+                        try
+                        {
+                            conn.Open();
+                            using (SqlDataReader reader = cmd.ExecuteReader())
+                            {
+                                if (reader.Read())
+                                {
+                                    return new User
+                                    {
+                                        UserID = Convert.ToInt32(reader["UserID"]),
+                                        FullName = reader["FullName"].ToString(),
+                                        Email = reader["Email"].ToString(),
+                                        PasswordHash = reader["PasswordHash"].ToString(),
+                                        Role = reader["Role"].ToString()
+                                    };
+                                }
+                            }
+                        }
+                        catch (SqlException)
+                        {
+                            throw;
+                        }
+                    }
+                }
+                return null;
+            }
+        }
+    }

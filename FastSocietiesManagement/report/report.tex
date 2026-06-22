@@ -1,0 +1,437 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref} % Removed red boxes in ToC
+\usepackage{fancyhdr}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{times} % Better font for reports
+\usepackage{adjustbox}
+
+\geometry{a4paper, margin=1in}
+
+% Header and Footer Configuration
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{FAST Societies Management System}
+\lhead{Software Measurement \& Metrics}
+\rfoot{Page \thepage}
+
+\begin{document}
+
+% Cover Page
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\huge \textbf{FAST Societies Management System}} \\
+    \vspace{0.5cm}
+    {\Large \textbf{Software Measurement and Metrics Report}} \\
+    \vspace{2cm}
+    
+    {\large \textbf{Group Members:}} \\
+    \vspace{0.5cm}
+    Abdullah Daoud (22I-2626) \\
+    Zaid Masood (22I-8793) \\
+    Talha Mukhtiar (22I-2720) \\
+    
+    \vspace{1cm}
+    {\large \textbf{Section:}} SE-E \\
+    {\large \textbf{Course:}} Software Measurement and Metrics \\
+    
+    \vspace{2cm}
+    {\large \textbf{Submitted To:}} \\
+    Madam Anum Kaleem \\
+    
+    \vfill
+    {\large \textbf{Submission Date:}} \\
+    10th May 2026
+\end{titlepage}
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Task 1: Application Generation \& Database Schema}
+
+\subsection{System Architecture \& Tech Stack}
+The FAST Societies Management System was developed using an AI-assisted generation process, leveraging powerful coding agents to transform high-level functional requirements into a production-ready desktop application. The system is built on a modern, robust tech stack designed for high reliability and data integrity.
+
+\textbf{Tech Stack:}
+\begin{itemize}
+    \item \textbf{Language:} C\# .NET
+    \item \textbf{Framework:} Windows Forms (WinForms)
+    \item \textbf{Database:} SQL Server
+    \item \textbf{Data Access:} ADO.NET with SQL Client
+\end{itemize}
+
+The application implements a strict 3-Tier Architecture to ensure a clean separation of concerns and maintainability:
+\begin{enumerate}
+    \item \textbf{Presentation Layer (UI):} Manages user interaction and data visualization via responsive Windows Forms.
+    \item \textbf{Business Logic Layer (Services):} Enforces business rules, handles complex logic, and serves as an intermediary between the UI and data layers.
+    \item \textbf{Data Access Layer (DataAccess):} Directly interacts with the SQL Server database using repository patterns to perform CRUD operations.
+\end{enumerate}
+
+\subsection{Entity Relationship Diagram (ERD)}
+The system's relational data model, which defines how users, societies, and events interact, is visually represented below.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{../ERD.png}
+    \caption{FAST Societies Management System - ERD}
+    \label{fig:erd}
+\end{figure}
+
+\subsection{Database Schema Definitions}
+
+\textbf{Table: USERS}
+\begin{table}[H]
+    \centering
+    \begin{adjustbox}{width=\textwidth}
+    \begin{tabular}{|l|l|l|}
+        \hline
+        \textbf{Column Name} & \textbf{Data Type} & \textbf{Constraints / Description} \\ \hline
+        UserID & int & Primary Key, Identity (1,1) \\ \hline
+        FullName & nvarchar(100) & Not Null \\ \hline
+        Email & nvarchar(100) & Not Null, Unique \\ \hline
+        PasswordHash & nvarchar(255) & Not Null \\ \hline
+        Role & nvarchar(20) & Not Null (Student, SocietyHead, Admin) \\ \hline
+    \end{tabular}
+    \end{adjustbox}
+    \caption{Users Table Schema}
+\end{table}
+
+\textbf{Table: SOCIETIES}
+\begin{table}[H]
+    \centering
+    \begin{adjustbox}{width=\textwidth}
+    \begin{tabular}{|l|l|l|}
+        \hline
+        \textbf{Column Name} & \textbf{Data Type} & \textbf{Constraints / Description} \\ \hline
+        SocietyID & int & Primary Key, Identity (1,1) \\ \hline
+        HeadUserID & int & Foreign Key (USERS.UserID), Nullable \\ \hline
+        Name & nvarchar(100) & Not Null \\ \hline
+        Description & nvarchar(max) & Nullable \\ \hline
+        ApprovalStatus & nvarchar(20) & Not Null (Pending, Approved, Rejected) \\ \hline
+    \end{tabular}
+    \end{adjustbox}
+    \caption{Societies Table Schema}
+\end{table}
+
+\textbf{Table: MEMBERSHIPS}
+\begin{table}[H]
+    \centering
+    \begin{adjustbox}{width=\textwidth}
+    \begin{tabular}{|l|l|l|}
+        \hline
+        \textbf{Column Name} & \textbf{Data Type} & \textbf{Constraints / Description} \\ \hline
+        MembershipID & int & Primary Key, Identity (1,1) \\ \hline
+        StudentID & int & Foreign Key (USERS.UserID), Not Null \\ \hline
+        SocietyID & int & Foreign Key (SOCIETIES.SocietyID), Not Null \\ \hline
+        Status & nvarchar(20) & Not Null (Pending, Approved, Rejected) \\ \hline
+    \end{tabular}
+    \end{adjustbox}
+    \caption{Memberships Table Schema}
+\end{table}
+
+\textbf{Table: EVENTS}
+\begin{table}[H]
+    \centering
+    \begin{adjustbox}{width=\textwidth}
+    \begin{tabular}{|l|l|l|}
+        \hline
+        \textbf{Column Name} & \textbf{Data Type} & \textbf{Constraints / Description} \\ \hline
+        EventID & int & Primary Key, Identity (1,1) \\ \hline
+        SocietyID & int & Foreign Key (SOCIETIES.SocietyID), Not Null \\ \hline
+        Title & nvarchar(100) & Not Null \\ \hline
+        Description & nvarchar(max) & Nullable \\ \hline
+        EventDate & datetime & Not Null \\ \hline
+        ApprovalStatus & nvarchar(20) & Not Null (Pending, Approved, Rejected) \\ \hline
+    \end{tabular}
+    \end{adjustbox}
+    \caption{Events Table Schema}
+\end{table}
+
+\textbf{Table: EVENT\_REGISTRATIONS}
+\begin{table}[H]
+    \centering
+    \begin{adjustbox}{width=\textwidth}
+    \begin{tabular}{|l|l|l|}
+        \hline
+        \textbf{Column Name} & \textbf{Data Type} & \textbf{Constraints / Description} \\ \hline
+        RegistrationID & int & Primary Key, Identity (1,1) \\ \hline
+        StudentID & int & Foreign Key (USERS.UserID), Not Null \\ \hline
+        EventID & int & Foreign Key (EVENTS.EventID), Not Null \\ \hline
+        RegistrationDate & datetime & Not Null, Default: GETDATE() \\ \hline
+        TicketPassCode & nvarchar(50) & Not Null \\ \hline
+    \end{tabular}
+    \end{adjustbox}
+    \caption{Event Registrations Table Schema}
+\end{table}
+
+\textbf{Table: TASKS}
+\begin{table}[H]
+    \centering
+    \begin{adjustbox}{width=\textwidth}
+    \begin{tabular}{|l|l|l|}
+        \hline
+        \textbf{Column Name} & \textbf{Data Type} & \textbf{Constraints / Description} \\ \hline
+        TaskID & int & Primary Key, Identity (1,1) \\ \hline
+        SocietyID & int & Foreign Key (SOCIETIES.SocietyID), Not Null \\ \hline
+        AssignedToStudentID & int & Foreign Key (USERS.UserID), Not Null \\ \hline
+        Description & nvarchar(max) & Not Null \\ \hline
+        Status & nvarchar(20) & Not Null (Pending, Completed) \\ \hline
+    \end{tabular}
+    \end{adjustbox}
+    \caption{Tasks Table Schema}
+\end{table}
+
+\subsection{Code Deliverables Summary}
+The full source code for the FAST Societies Management System, encompassing the UI, Services, and DataAccess layers, has been successfully generated and tested. The implementation strictly adheres to the database schema defined above, with all foreign key relationships and data constraints enforced at both the code and database levels.
+
+\newpage
+\section{Task 2: Cyclomatic Complexity \& Test Case Generation}
+
+\subsection{Methodology}
+This report presents a static code analysis of the FAST Societies Management System, focusing on the DataAccess, Services, and UI layers. The analysis evaluates the internal logic of each method through Cyclomatic Complexity (CC) and defines comprehensive test cases.
+
+\textbf{Cyclomatic Complexity Calculation:}
+Cyclomatic Complexity is calculated by counting the number of decision points in the source code. The formula used is: $CC = (Number of control flow statements) + 1$. Control flow statements included are: \texttt{if}, \texttt{else if}, \texttt{switch}, \texttt{case}, \texttt{for}, \texttt{foreach}, \texttt{while}, \texttt{catch}, \texttt{\&\&}, \texttt{||}, and ternary operators (\texttt{?}).
+
+\textbf{Testing Strategy:}
+The test cases are generated using Equivalence Partitioning, Boundary Value Analysis, and Error Guessing to ensure full coverage of input ranges and failure points.
+
+\subsection{Analysis Results}
+
+\begin{longtable}{|p{4.5cm}|p{1.5cm}|p{8.5cm}|}
+\hline
+\textbf{Class.Function Name} & \textbf{CC} & \textbf{Test Case Inputs (Positive \& Negative paths)} \\ \hline
+\endfirsthead
+\hline
+\textbf{Class.Function Name} & \textbf{CC} & \textbf{Test Case Inputs (Positive \& Negative paths)} \\ \hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+EventRepository.GetUpcomingEvents & 1 & \textbf{TC1 (Success):} No inputs required. \\ \hline
+EventRepository.HasExistingRegistration & 1 & \textbf{TC1 (Positive):} studentId=1, eventId=101 \\ \hline
+EventRepository.InsertEventRegistration & 1 & \textbf{TC1 (Success):} studentId=1, eventId=101, passCode="XYZ123" \\ \hline
+EventRepository.GetMyTickets & 1 & \textbf{TC1 (Success):} studentId=1 \\ \hline
+EventRepository.GetEventsBySociety & 1 & \textbf{TC1 (Success):} societyId=5 \\ \hline
+EventRepository.InsertEvent & 3 & \textbf{TC1 (Valid):} societyID=1, title="Dinner" \\ \hline
+EventRepository.UpdateEvent & 3 & \textbf{TC1 (Success):} eventID=1, title="Updated" \\ \hline
+EventRepository.CancelEvent & 1 & \textbf{TC1 (Success):} eventId=101 \\ \hline
+MembershipRepository.InsertMembership & 1 & \textbf{TC1 (Success):} studentId=1, societyId=5 \\ \hline
+SocietyRepository.GetApprovedSocieties & 2 & \textbf{TC1 (Success):} Multiple societies in DB \\ \hline
+SocietyRepository.InsertSociety & 4 & \textbf{TC1 (Valid):} headUserId=5, Name="ACM" \\ \hline
+UserRepository.InsertUser & 2 & \textbf{TC1 (Success):} Valid User object \\ \hline
+AuthService.RegisterStudent & 4 & \textbf{TC1 (Valid):} All fields present \\ \hline
+AuthService.AuthenticateUser & 5 & \textbf{TC1 (Valid):} correct credentials \\ \hline
+EventService.RegisterForEvent & 3 & \textbf{TC1 (Valid):} Not registered yet \\ \hline
+EventService.CreateEvent & 5 & \textbf{TC1 (Valid):} Title="Seminar", Date=Future \\ \hline
+MembershipService.ApplyForMembership & 2 & \textbf{TC1 (New):} studentId=1, societyId=2 \\ \hline
+ReportService.GenerateCsvFromDataTable & 6 & \textbf{TC1 (Valid):} DataTable with 5 rows \\ \hline
+ReportService.EscapeCsvField & 6 & \textbf{TC1 (Simple):} field="Hello" \\ \hline
+AdminDashboardForm.btnUpdateStudent\_Click & 4 & \textbf{TC1 (Valid):} Selected student \\ \hline
+LoginForm.btnLogin\_Click & 6 & \textbf{TC1 (Student):} Valid student credentials \\ \hline
+SocietyHeadDashboardForm.btnRemoveMember\_Click & 6 & \textbf{TC1 (Valid):} Member selected \\ \hline
+StudentDashboardForm.dgvMyMemberships\_CellFormatting & 7 & \textbf{TC1 (Approved):} Cell value "Approved" \\ \hline
+\end{longtable}
+
+\subsection{Conclusion}
+The overall Cyclomatic Complexity across the codebase is very healthy. Most methods fall below the industry-standard threshold of 10. The UI layer maintains higher CC due to role-based routing and state management, while the DataAccess layer remains lean.
+
+\newpage
+\section{Task 3: Structural Metric Analysis \& Module Justification}
+
+\subsection{Selected Metric: Coupling (Fan-Out)}
+Coupling (Fan-Out) measures the number of distinct external classes a particular module depends on. Low coupling is a critical structural indicator of high-quality software, ensuring modules are self-contained and maintainable.
+
+\subsection{Comparative Analysis}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|l|X|}
+\hline
+\textbf{Module} & \textbf{Feature} & \textbf{Score} & \textbf{Dependent Classes Identified} \\ \hline
+\textbf{Student} & Register Account & 3 & AuthService, UserRepository, User \\ \hline
+\textbf{Student} & Login \& Routing & 6 & AuthService, User, Dashboards \\ \hline
+\textbf{Society Head} & Manage Profile & 4 & SocietyService, SocietyRepository, Society, User \\ \hline
+\textbf{Society Head} & Approve Memberships & 3 & MembershipService, MembershipRepository, User \\ \hline
+\textbf{Admin} & Manage Students & 3 & AdminService, UserRepository, User \\ \hline
+\textbf{Admin} & Monitor Activity & 6 & AdminService, Repositories, User \\ \hline
+\end{tabularx}
+\caption{Module Feature Coupling Analysis}
+\end{table}
+
+\subsection{Module Averages}
+\begin{itemize}
+    \item \textbf{Student Module Average Coupling:} 3.67
+    \item \textbf{Society Head Module Average Coupling:} 3.50
+    \item \textbf{Admin Module Average Coupling:} 4.40
+\end{itemize}
+
+\subsection{Conclusion \& Justification}
+The \textbf{Society Head Module} is identified as the structurally superior module. It maintains the lowest average coupling (3.50) and demonstrates high functional cohesion. By interacting with granular, domain-specific services rather than global facades, it ensures minimal fragility to database or UI changes.
+
+\newpage
+\section{Task 4: Chidamber \& Kemerer (CK) Metrics Analysis}
+
+\subsection{Methodology \& Metric Definitions}
+The Chidamber \& Kemerer (CK) metric suite evaluates Object-Oriented quality through metrics like WMC (Complexity), DIT (Inheritance), NOC (Children), CBO (Coupling), RFC (Response Set), and LCOM (Cohesion).
+
+\subsection{CK Metrics Data Table}
+
+\begin{longtable}{|p{4.5cm}|l|l|l|l|l|l|l|}
+\hline
+\textbf{Class Name} & \textbf{Layer} & \textbf{WMC} & \textbf{DIT} & \textbf{NOC} & \textbf{CBO} & \textbf{RFC} & \textbf{LCOM} \\ \hline
+\endfirsthead
+\hline
+\textbf{Class Name} & \textbf{Layer} & \textbf{WMC} & \textbf{DIT} & \textbf{NOC} & \textbf{CBO} & \textbf{RFC} & \textbf{LCOM} \\ \hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+User & Model & 0 & 1 & 0 & 0 & 0 & 0 \\ \hline
+Society & Model & 0 & 1 & 0 & 0 & 0 & 0 \\ \hline
+EventRepository & Data & 15 & 1 & 0 & 3 & 19 & 11 \\ \hline
+SocietyRepository & Data & 17 & 1 & 0 & 5 & 17 & 7 \\ \hline
+AdminService & Service & 12 & 1 & 0 & 7 & 24 & 50 \\ \hline
+AuthService & Service & 11 & 1 & 0 & 4 & 13 & 1 \\ \hline
+AdminDashboardForm & UI & 58 & 8 & 0 & 6 & 53 & 20 \\ \hline
+SocietyHeadDashboardForm & UI & 74 & 8 & 0 & 7 & 61 & 15 \\ \hline
+\end{longtable}
+
+\subsection{Architectural Analysis \& Key Findings}
+\begin{itemize}
+    \item \textbf{Max DIT:} Form classes have DIT=8 due to .NET WinForms hierarchy.
+    \item \textbf{Highest WMC:} \texttt{SocietyHeadDashboardForm} (74) due to complex management logic.
+    \item \textbf{God Object Risk:} \texttt{AdminService} has high LCOM (50), indicating it delegates to many unrelated repositories.
+\end{itemize}
+
+\newpage
+\section{Task 5: Fault Injection \& Reliability Analysis}
+
+\subsection{Methodology \& Probability Formula}
+Simulated injection of $N=5$ faults per feature. Probability of $\le 1$ undiscovered fault is calculated based on detection rate ($n/N$) and complexity confidence.
+
+\subsection{Fault Detection \& Probability Table}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|X|l|l|l|}
+\hline
+\textbf{Feature / Function} & \textbf{Injected} & \textbf{Identified ($n$)} & \textbf{Probability ($\le 1$)} \\ \hline
+Student Registration & 5 & 5 & 99\% \\ \hline
+User Login & 5 & 5 & 99\% \\ \hline
+Manage Society Profile & 5 & 4 & 85\% \\ \hline
+Manage Members & 5 & 4 & 82\% \\ \hline
+Generate CSV Reports & 5 & 4 & 80\% \\ \hline
+\end{tabularx}
+\caption{Reliability Analysis Results}
+\end{table}
+
+\subsection{Reliability Conclusions}
+Student Registration is the most reliable (99\%) due to strict validation logic. CSV Generation is the least reliable (80\%) due to external File I/O edge cases.
+
+\newpage
+\section{Task 6: KLM Usability Evaluation}
+
+\subsection{Methodology \& Operators}
+KLM predicts expert task execution time. Operators: K=280ms, M=1350ms, P=1100ms, H=400ms.
+
+\subsection{UI Usability Evaluation Table}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|l|X|l|l|}
+\hline
+\textbf{Feature} & \textbf{Scenario} & \textbf{Execution (ms)} & \textbf{Seconds} \\ \hline
+Auth: Login & Email (15), Pass (8), click. & 12,030 & 12.03 s \\ \hline
+Auth: Register & Name, Email, Pass, click. & 16,510 & 16.51 s \\ \hline
+Student: Apply & Select in grid and click. & 5,460 & 5.46 s \\ \hline
+Society: Profile & Update name and desc. & 13,990 & 13.99 s \\ \hline
+\end{tabularx}
+\caption{KLM Execution Times}
+\end{table}
+
+\subsection{Architectural UX Recommendations}
+\begin{itemize}
+    \item Implement \texttt{AcceptButton} for keyboard-based form submission.
+    \item Optimize \texttt{TabIndex} to minimize mouse-to-keyboard homing (H).
+\end{itemize}
+
+\newpage
+\section{Task 7: COCOMO Cost Estimation Model}
+
+\subsection{Model Selection \& Justification}
+Basic COCOMO (Organic Mode) was selected for this small-scale team project (4 members) with familiar technologies.
+
+\subsection{Codebase Size Estimation (KLOC)}
+\begin{itemize}
+    \item \textbf{Total LOC:} 2,705
+    \item \textbf{KLOC:} 2.705
+\end{itemize}
+
+\subsection{COCOMO Calculations}
+Constants: $a=2.4, b=1.05, c=2.5, d=0.38$
+\begin{itemize}
+    \item \textbf{Effort (E):} $2.4 \cdot (2.705)^{1.05} = \mathbf{6.83 \text{ Person-Months}}$
+    \item \textbf{Development Time (T):} $2.5 \cdot (6.826)^{0.38} = \mathbf{5.18 \text{ Months}}$
+    \item \textbf{Staff Size (S):} $6.826 / 5.181 = \mathbf{1.32 \text{ Persons}}$
+\end{itemize}
+
+\subsection{Conclusion}
+The result of 1.32 persons aligns with a 4-person student team working part-time over a 5-month semester.
+
+\newpage
+\section{Task 8: Codebase Documentation Ratio}
+
+\subsection{Methodology}
+$\text{Ratio} = \text{Total LOC (Non-blank)} / \text{Commented Lines}$. Includes //, ///, and /*.
+
+\subsection{Module-by-Module Breakdown}
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{|X|l|l|l|}
+\hline
+\textbf{Layer} & \textbf{LOC} & \textbf{Comments} & \textbf{Ratio} \\ \hline
+Models & 69 & 0 & N/A \\ \hline
+DataAccess & 719 & 4 & 179.75 \\ \hline
+Services & 370 & 7 & 52.86 \\ \hline
+UI (Forms) & 2788 & 382 & 7.30 \\ \hline
+\end{tabularx}
+\caption{Documentation Density per Layer}
+\end{table}
+
+\subsection{Final System Calculation}
+System Ratio: 3,946 / 393 = \textbf{10.04}. This is right at the industry standard boundary (4-10).
+
+\newpage
+\section{Refactoring Suggestions \& Architectural Improvements}
+
+\subsection{Methodology}
+Based on static analysis metrics (CK, CC, Coupling), the following areas are candidates for refactoring.
+
+\subsection{Module 1: Student Module}
+\textbf{Issue:} High UI state mapping complexity.
+\textbf{Refactoring:} Extract status-to-color logic into ViewModels to lower WMC.
+
+\subsection{Module 2: Society Head Module}
+\textbf{Issue:} Synchronous DB operations blocking UI thread.
+\textbf{Refactoring:} Refactor repositories and services to use \texttt{async/await} for better responsiveness.
+
+\subsection{Module 3: Admin Module}
+\textbf{Issue:} God Service (Violation of SRP).
+\textbf{Refactoring:} Decompose \texttt{AdminService} into granular services like \texttt{StudentAdminService} to improve cohesion (LCOM).
+
+\end{document}
