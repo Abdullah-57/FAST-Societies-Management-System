@@ -95,9 +95,8 @@ Follow these steps to run the application on your local machine:
 ### 3. Application Configuration
 1. Clone this repository to your local machine:
    ```bash
-   git clone [https://github.com/YourUsername/fast-societies-management-system.git](https://github.com/YourUsername/fast-societies-management-system.git)
-
-```
+   git clone https://github.com/YourUsername/fast-societies-management-system.git
+   ```
 
 2. Navigate to the project folder and double-click the `FastSocietiesManagement.sln` file to open it in Visual Studio.
 3. Update the Database Connection String:
@@ -115,4 +114,6 @@ Follow these steps to run the application on your local machine:
 
 ## 👥 Team
 
-* **Abdullah Daoud** * **Talha Mukhtiar** * **Zaid Masood** 
+* **Abdullah Daoud**
+* **Talha Mukhtiar**
+* **Zaid Masood**
